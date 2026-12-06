@@ -1,5 +1,8 @@
 # X Reply Translator（推特智能回译）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg)](manifest.json)
+
 一款轻量、零构建依赖的 Chrome 浏览器插件，在回复 X (Twitter) 推文时自动识别对方原语言（即使推文已被 X 自动翻译为中文），支持**连按 3 次空格**一键将你的回复转换为对应语言。
 
 ## 功能特点
@@ -27,3 +30,7 @@
 1. 打开 `https://x.com` 任意推文的回复框，输入你想回复的内容。
 2. **连按 3 次空格**自动识别对方原语言并翻译，或直接点击输入框下方的语种小胶囊（如 `韩` `日` `葡` `土` `英`）。
 3. 点击浏览器右上角插件图标可配置快捷语言按钮、兜底语言，或切换为 **大模型 LLM** 模式并填入自己的 API Key（Key 仅保存在浏览器 `chrome.storage.sync` 中，不会写入本地代码）。
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
