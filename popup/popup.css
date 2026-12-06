@@ -26,18 +26,12 @@ body {
   margin-bottom: 14px;
 }
 
-.logo-badge {
+.logo-img {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #1d9bf0, #7856ff);
-  color: #fff;
-  font-size: 17px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 8px;
   flex-shrink: 0;
+  display: block;
 }
 
 .header h1 {

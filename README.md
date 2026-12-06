@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icons/icon128.png" width="88" height="88" alt="X Reply Translator Logo" />
+<img src="icons/icon.svg" width="92" height="92" alt="X Reply Translator Logo" />
 
 # X Reply Translator
 
