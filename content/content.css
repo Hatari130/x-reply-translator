@@ -1,0 +1,116 @@
+/* X Reply Translator - Minimalist Inline Bar */
+.xrt-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px 0 6px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+.xrt-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  border: 1px solid var(--xrt-border, rgba(113, 118, 123, 0.35));
+  background: transparent;
+  color: var(--xrt-muted, #71767b);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.xrt-lang-btn:hover:not(:disabled) {
+  color: #1d9bf0;
+  border-color: rgba(29, 155, 240, 0.55);
+  background: rgba(29, 155, 240, 0.08);
+}
+
+.xrt-lang-btn.xrt-active {
+  color: #1d9bf0;
+  border-color: rgba(29, 155, 240, 0.6);
+  background: rgba(29, 155, 240, 0.12);
+}
+
+.xrt-lang-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.xrt-lang-btn.xrt-loading {
+  color: #1d9bf0;
+  border-color: rgba(29, 155, 240, 0.6);
+}
+
+.xrt-undo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--xrt-muted, #71767b);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.xrt-undo-btn:hover {
+  color: #1d9bf0;
+  background: rgba(29, 155, 240, 0.08);
+}
+
+.xrt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--xrt-muted, #71767b);
+  margin-left: 2px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xrt-status.xrt-err {
+  color: #f4212e;
+}
+
+.xrt-spinner {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid rgba(29, 155, 240, 0.3);
+  border-top-color: #1d9bf0;
+  border-radius: 50%;
+  animation: xrt-spin 0.65s linear infinite;
+}
+
+@keyframes xrt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Light theme */
+.xrt-bar.xrt-light {
+  --xrt-border: #cfd9de;
+  --xrt-muted: #536471;
+}
+
+/* Dark / Dim theme */
+.xrt-bar.xrt-dark {
+  --xrt-border: #2f3336;
+  --xrt-muted: #71767b;
+}

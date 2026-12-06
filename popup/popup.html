@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Reply Translator 设置</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo-badge">译</div>
+      <div>
+        <h1>X Reply Translator</h1>
+        <p class="subtitle">推特智能回译 · 连按 3 次空格自动翻译</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <label class="label">翻译引擎</label>
+      <div class="provider-grid">
+        <label class="provider-card">
+          <input type="radio" name="provider" value="free" checked />
+          <div class="card-body">
+            <span class="card-title">免费翻译</span>
+            <span class="card-desc">开箱即用，无需 Key</span>
+          </div>
+        </label>
+        <label class="provider-card">
+          <input type="radio" name="provider" value="llm" />
+          <div class="card-body">
+            <span class="card-title">大模型 LLM</span>
+            <span class="card-desc">懂语境，口语更地道</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section id="llmSection" class="section llm-section hidden">
+      <div class="preset-row">
+        <span class="label-inline">快速预设：</span>
+        <button type="button" class="chip" data-preset="deepseek">DeepSeek</button>
+        <button type="button" class="chip" data-preset="gemini">Gemini</button>
+        <button type="button" class="chip" data-preset="openai">OpenAI</button>
+        <button type="button" class="chip" data-preset="openrouter">OpenRouter</button>
+      </div>
+
+      <div class="field">
+        <label class="label" for="apiBaseUrl">API Base URL（OpenAI 兼容格式）</label>
+        <input id="apiBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" />
+      </div>
+
+      <div class="field">
+        <label class="label" for="apiKey">API Key</label>
+        <div class="input-with-btn">
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          <button type="button" id="toggleKeyBtn" class="icon-btn" title="显示/隐藏 Key">👁</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="model">模型名称</label>
+        <input id="model" type="text" placeholder="deepseek-chat" />
+      </div>
+
+      <div class="field">
+        <label class="label" for="tone">回复语气</label>
+        <select id="tone">
+          <option value="natural">自然友好（推荐，像真实推特网友）</option>
+          <option value="casual">轻松随意（接地气、带口语感）</option>
+          <option value="humorous">幽默风趣（轻松调侃）</option>
+          <option value="professional">礼貌专业（适合商务/项目方互动）</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section">
+      <label class="label">回复框快捷按钮（可多选，点击即翻译）</label>
+      <div id="quickLangsGrid" class="lang-chip-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="field">
+        <label class="label" for="fallbackLang">兜底语言（原推纯图或无文字时使用）</label>
+        <select id="fallbackLang">
+          <option value="en">英语 (English)</option>
+          <option value="ko">韩语 (한국어)</option>
+          <option value="ja">日语 (日本語)</option>
+          <option value="pt">葡萄牙语 (Português)</option>
+          <option value="tr">土耳其语 (Türkçe)</option>
+          <option value="es">西班牙语 (Español)</option>
+          <option value="id">印尼语 (Indonesia)</option>
+          <option value="tl">菲律宾语 (Tagalog)</option>
+          <option value="vi">越南语 (Tiếng Việt)</option>
+          <option value="th">泰语 (ไทย)</option>
+          <option value="fr">法语 (Français)</option>
+          <option value="de">德语 (Deutsch)</option>
+          <option value="ru">俄语 (Русский)</option>
+          <option value="ar">阿拉伯语 (العربية)</option>
+          <option value="zh">中文 (简体中文)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="testBtn" class="btn btn-secondary">测试翻译</button>
+      <button type="button" id="saveBtn" class="btn btn-primary">保存设置</button>
+    </div>
+
+    <div id="feedback" class="feedback hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
