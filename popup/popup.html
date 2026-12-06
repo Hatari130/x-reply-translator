@@ -3,111 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>X Reply Translator 设置</title>
+  <title>X Reply Translator</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <img src="../icons/icon48.png" class="logo-img" alt="X Reply Translator" />
-      <div>
-        <h1>X Reply Translator</h1>
-        <p class="subtitle">推特智能回译 · 连按 3 次空格自动翻译</p>
+      <div class="brand">
+        <img src="../icons/icon48.png" class="logo-img" alt="X Reply Translator" />
+        <span class="brand-name">X Reply Translator</span>
       </div>
+      <span id="saveIndicator" class="badge">Space × 3</span>
     </header>
 
-    <section class="section">
-      <label class="label">翻译引擎</label>
-      <div class="provider-grid">
-        <label class="provider-card">
-          <input type="radio" name="provider" value="free" checked />
-          <div class="card-body">
-            <span class="card-title">免费翻译</span>
-            <span class="card-desc">开箱即用，无需 Key</span>
-          </div>
-        </label>
-        <label class="provider-card">
-          <input type="radio" name="provider" value="llm" />
-          <div class="card-body">
-            <span class="card-title">大模型 LLM</span>
-            <span class="card-desc">懂语境，口语更地道</span>
-          </div>
-        </label>
-      </div>
-    </section>
-
-    <section id="llmSection" class="section llm-section hidden">
-      <div class="preset-row">
-        <span class="label-inline">快速预设：</span>
-        <button type="button" class="chip" data-preset="deepseek">DeepSeek</button>
-        <button type="button" class="chip" data-preset="gemini">Gemini</button>
-        <button type="button" class="chip" data-preset="openai">OpenAI</button>
-        <button type="button" class="chip" data-preset="openrouter">OpenRouter</button>
-      </div>
-
-      <div class="field">
-        <label class="label" for="apiBaseUrl">API Base URL（OpenAI 兼容格式）</label>
-        <input id="apiBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" />
-      </div>
-
-      <div class="field">
-        <label class="label" for="apiKey">API Key</label>
-        <div class="input-with-btn">
-          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
-          <button type="button" id="toggleKeyBtn" class="icon-btn" title="显示/隐藏 Key">👁</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="label" for="model">模型名称</label>
-        <input id="model" type="text" placeholder="deepseek-chat" />
-      </div>
-
-      <div class="field">
-        <label class="label" for="tone">回复语气</label>
-        <select id="tone">
-          <option value="natural">自然友好（推荐，像真实推特网友）</option>
-          <option value="casual">轻松随意（接地气、带口语感）</option>
-          <option value="humorous">幽默风趣（轻松调侃）</option>
-          <option value="professional">礼貌专业（适合商务/项目方互动）</option>
-        </select>
-      </div>
-    </section>
-
-    <section class="section">
-      <label class="label">回复框快捷按钮（可多选，点击即翻译）</label>
-      <div id="quickLangsGrid" class="lang-chip-grid"></div>
-    </section>
-
-    <section class="section">
-      <div class="field">
-        <label class="label" for="fallbackLang">兜底语言（原推纯图或无文字时使用）</label>
-        <select id="fallbackLang">
-          <option value="en">英语 (English)</option>
-          <option value="ko">韩语 (한국어)</option>
-          <option value="ja">日语 (日本語)</option>
-          <option value="pt">葡萄牙语 (Português)</option>
-          <option value="tr">土耳其语 (Türkçe)</option>
-          <option value="es">西班牙语 (Español)</option>
-          <option value="id">印尼语 (Indonesia)</option>
-          <option value="tl">菲律宾语 (Tagalog)</option>
-          <option value="vi">越南语 (Tiếng Việt)</option>
-          <option value="th">泰语 (ไทย)</option>
-          <option value="fr">法语 (Français)</option>
-          <option value="de">德语 (Deutsch)</option>
-          <option value="ru">俄语 (Русский)</option>
-          <option value="ar">阿拉伯语 (العربية)</option>
-          <option value="zh">中文 (简体中文)</option>
-        </select>
-      </div>
-    </section>
-
-    <div class="actions">
-      <button type="button" id="testBtn" class="btn btn-secondary">测试翻译</button>
-      <button type="button" id="saveBtn" class="btn btn-primary">保存设置</button>
+    <!-- Engine Segmented Control -->
+    <div class="segmented" role="tablist" aria-label="翻译引擎">
+      <div id="segmentThumb" class="segment-thumb"></div>
+      <button type="button" class="segment-btn active" data-provider="free" role="tab" aria-selected="true">
+        免费翻译
+      </button>
+      <button type="button" class="segment-btn" data-provider="llm" role="tab" aria-selected="false">
+        大模型 LLM
+      </button>
     </div>
 
-    <div id="feedback" class="feedback hidden"></div>
+    <!-- Smooth Accordion: LLM Settings -->
+    <div id="llmAccordion" class="accordion" aria-hidden="true">
+      <div class="accordion-inner">
+        <div class="card llm-card">
+          <div class="preset-bar">
+            <button type="button" class="preset-pill" data-preset="deepseek">DeepSeek</button>
+            <button type="button" class="preset-pill" data-preset="gemini">Gemini</button>
+            <button type="button" class="preset-pill" data-preset="openai">OpenAI</button>
+            <button type="button" class="preset-pill" data-preset="openrouter">OpenRouter</button>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="apiKey">API Key</label>
+            <div class="input-group">
+              <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" />
+              <button type="button" id="toggleKeyBtn" class="eye-btn" title="显示或隐藏 Key" aria-label="显示或隐藏 Key">
+                <svg id="eyeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label class="field-label" for="model">模型</label>
+              <input id="model" type="text" placeholder="deepseek-chat" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="tone">回复语气</label>
+              <select id="tone">
+                <option value="natural">自然友好</option>
+                <option value="casual">轻松口语</option>
+                <option value="humorous">幽默风趣</option>
+                <option value="professional">礼貌专业</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="apiBaseUrl">Base URL</label>
+            <input id="apiBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" spellcheck="false" />
+          </div>
+
+          <div class="llm-footer">
+            <span id="testStatus" class="test-status"></span>
+            <button type="button" id="testBtn" class="ghost-btn">测试连接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Languages 5x3 Grid -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-title">回复框快捷语言</span>
+        <span id="langCount" class="section-meta">已选 5 项</span>
+      </div>
+      <div id="quickLangsGrid" class="lang-grid"></div>
+    </section>
+
+    <!-- Fallback Language Single Row -->
+    <div class="card row-card">
+      <div class="row-info">
+        <span class="row-title">兜底语言</span>
+        <span class="row-sub">原推无文字时使用</span>
+      </div>
+      <select id="fallbackLang" class="inline-select" aria-label="兜底语言">
+        <option value="en">英语</option>
+        <option value="ko">韩语</option>
+        <option value="ja">日语</option>
+        <option value="pt">葡萄牙语</option>
+        <option value="tr">土耳其语</option>
+        <option value="es">西班牙语</option>
+        <option value="id">印尼语</option>
+        <option value="tl">菲律宾语</option>
+        <option value="vi">越南语</option>
+        <option value="th">泰语</option>
+        <option value="fr">法语</option>
+        <option value="de">德语</option>
+        <option value="ru">俄语</option>
+        <option value="ar">阿拉伯语</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
   </div>
 
   <script src="popup.js"></script>
